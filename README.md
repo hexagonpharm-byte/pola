@@ -12,6 +12,22 @@ npm run build      # production files in dist/
 npm run preview    # serve the built dist/ locally
 ```
 
+## Supabase
+
+The app talks to the Supabase project **"pola hexagonpharm"** (`ozkgbtpuejtwgeearjby`).
+Copy `.env.example` to `.env.local` (git-ignored) with the project URL and its **publishable** key.
+Never put the secret / service_role key in a `VITE_` variable: those end up in the browser.
+When hosting (e.g. Vercel), add the same two variables in the host's environment settings.
+
+`src/lib/supabase.js` creates the client (`null` if the variables are missing).
+
+| Table | What it holds | Visitors can |
+|---|---|---|
+| `subscribers` | Newsletter signups from the home page (`email`, `source`, `created_at`); one row per address, case-insensitive | insert only: no read, update or delete |
+
+Read the signup list in the Supabase dashboard → Table Editor → `subscribers`.
+Database changes are made as migrations (see the project's Migrations list in the dashboard).
+
 ## Pages
 
 | URL | Page |
@@ -39,6 +55,4 @@ The header's Innovation / Quality / Contact links jump to `/#innovation`, `/abou
 ## Not done yet
 
 - The cart only counts items in the browser (`localStorage`); there is no checkout.
-- The newsletter form validates the email but doesn't save it anywhere yet. The planned backend is
-  the Supabase project "pola hexagonpharm".
 - The عربي button does nothing yet; there is no Arabic content.

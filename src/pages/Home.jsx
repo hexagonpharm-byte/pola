@@ -4,6 +4,7 @@ import {
 } from '../components';
 import { PRODUCTS, FAQS, IMG, productPath } from '../data/products.js';
 import { useLinkTo, useTitle } from '../lib/nav.js';
+import { supabase } from '../lib/supabase.js';
 
 const NANO = [
   ['Medicine that targets the problem', 'Delivers active ingredients where the body needs them.'],
@@ -24,19 +25,31 @@ const FAMILIES = [
 function Subscribe() {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
-  const [done, setDone] = useState(false);
-  const submit = (e) => {
+  const [status, setStatus] = useState('idle'); // idle | sending | done
+
+  const submit = async (e) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email)) { setError('Enter a valid email address'); return; }
+    const value = email.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value) || value.length > 254) { setError('Enter a valid email address'); return; }
+    if (!supabase) { setError('Signup is unavailable right now. Please try again later.'); return; }
     setError('');
-    // TODO: save the address (e.g. a Supabase "subscribers" table). Nothing is stored yet.
-    setDone(true);
+    setStatus('sending');
+    // Insert only: visitors can't read the list, so don't ask for the row back.
+    const { error: dbError } = await supabase.from('subscribers').insert({ email: value, source: 'website' });
+    // 23505 = this address is already on the list, which is fine.
+    if (dbError && dbError.code !== '23505') {
+      setStatus('idle');
+      setError('Something went wrong. Please try again.');
+      return;
+    }
+    setStatus('done');
   };
-  if (done) return <p className="subscribe-msg">Thanks, you’re on the list.</p>;
+
+  if (status === 'done') return <p className="subscribe-msg">Thanks, you’re on the list.</p>;
   return (
     <form className="subscribe" onSubmit={submit} noValidate>
-      <Input type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} error={error} style={{ width: 240 }} />
-      <Button variant="accent">Subscribe</Button>
+      <Input type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} error={error} disabled={status === 'sending'} style={{ width: 240 }} />
+      <Button variant="accent" disabled={status === 'sending'}>{status === 'sending' ? 'Subscribing…' : 'Subscribe'}</Button>
     </form>
   );
 }
