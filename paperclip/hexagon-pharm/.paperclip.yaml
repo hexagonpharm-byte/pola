@@ -1,0 +1,84 @@
+schema: "paperclip/v1"
+agents:
+  ceo:
+    role: "ceo"
+    icon: "crown"
+    capabilities: "Sets company strategy for Hexagon Pharm, prioritises goals across marketing, product, finance and R&D, delegates work and reviews results."
+    adapter:
+      type: "claude_local"
+    permissions:
+      canCreateAgents: true
+      canCreateSkills: true
+    permissionGrants:
+      -
+        permissionKey: "agents:configure"
+      -
+        permissionKey: "skills:create"
+      -
+        permissionKey: "tasks:assign"
+  content-creator:
+    role: "general"
+    icon: "sparkles"
+    capabilities: "Writes Arabic and English content: social posts, product leaflets, pharmacist detailing aids and doctor-facing material. Keeps health claims accurate and compliant with EDA rules."
+    adapter:
+      type: "claude_local"
+    permissions:
+      canCreateSkills: true
+    permissionGrants:
+      -
+        permissionKey: "tasks:assign"
+  financial-analyst:
+    role: "cfo"
+    icon: "gem"
+    capabilities: "Analyses sales, margins and costs per product, builds budgets and forecasts, evaluates campaign ROI and pricing scenarios, and reports monthly financial performance."
+    adapter:
+      type: "claude_local"
+    permissions:
+      canCreateSkills: true
+    permissionGrants:
+      -
+        permissionKey: "tasks:assign"
+  marketing-lead:
+    role: "cmo"
+    icon: "target"
+    capabilities: "Plans brand and campaign strategy for the nano product line (Nanochest syrup, Nanobee nasal spray, Nanobee tablets, Nanobacillus drops, Nanobacillus chewable tablets, Nanobee Iron, Nanogutis, Nanolase syrup, Nanobee Free ointment, Nanobee serum, Nanovita B Complex ODF, Nanovita D3 ODF, Nanovita Omega ODF, Nanovita Drink vitamin water). Owns positioning around nanotechnology benefits, channel plans for doctors, pharmacists and consumers, and campaign calendars."
+    adapter:
+      type: "claude_local"
+    permissions:
+      canCreateSkills: true
+    permissionGrants:
+      -
+        permissionKey: "tasks:assign"
+  product-manager:
+    role: "pm"
+    icon: "package"
+    capabilities: "Owns the product portfolio and roadmap: product positioning, line extensions, pricing input, launch plans, competitor tracking and lifecycle decisions for each SKU."
+    adapter:
+      type: "claude_local"
+    permissions:
+      canCreateSkills: true
+    permissionGrants:
+      -
+        permissionKey: "tasks:assign"
+  r-d-lead:
+    role: "researcher"
+    icon: "microscope"
+    capabilities: "Researches nanotechnology delivery systems and scientific literature, proposes new formulations and line extensions, supports product claims with evidence, and tracks regulatory requirements."
+    adapter:
+      type: "claude_local"
+    permissions:
+      canCreateSkills: true
+    permissionGrants:
+      -
+        permissionKey: "tasks:assign"
+company:
+  attachmentMaxBytes: 10485760
+schemaVersion: 7
+sidebar:
+  agents:
+    - "ceo"
+    - "financial-analyst"
+    - "marketing-lead"
+    - "product-manager"
+    - "r-d-lead"
+    - "content-creator"
